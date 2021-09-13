@@ -1,4 +1,4 @@
-# Updating to master
+**Updating to master**
 
 The latest commit uses a new config file in YAML format which would break old versions. It is suggested to use the Release version v2.0.2 for production.
 
