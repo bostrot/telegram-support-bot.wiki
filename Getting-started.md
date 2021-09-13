@@ -1,31 +1,90 @@
-# Installation
 
-```bash
-mv config/config-sample.yaml config.yaml
+
+# Configuration
+
+### 1. Create a bot
+
+On Telegram write @botfather the `/newbot` command to create a bot. Then follow the process and copy the token you get at the end of the process.
+
+### 2. Create a group
+
+Create a new group by opening the sidebar in Telegram then clicking on `New Group`. 
+
+### 3. Add the bot
+
+After the group is created add the bot you created in the last step to it. Once added, click on the group name and you should see the group members. Long tap or right-click on the bot and make it an admin.
+
+### 4. Get the group ID
+
+To get the group ID you can add @bostrot_bot to your group and type `/id`. It should return two IDs. The first one is your USER ID, the second the GROUP ID. Remember both of them.
+
+_NOTE: If you get the group ID BEFORE adding another admin to your staff group keep in mind that you need to get the ID again with /id as it changes when a second admin is added. (Only one time)_
+
+### 5. Download and cd
+
+Get the latest stable version of the bot from the [releases page](https://github.com/bostrot/telegram-support-bot/releases), e.g. with:
+
 ```
-
-Install Node ( > 8 ) and npm ( > 3.38.0 ).
-
-Download the latest release (e.g. v2.0.2) and run it via npm:
-
-```bash
 wget https://github.com/bostrot/telegram-support-bot/archive/refs/tags/v2.0.2.zip
 unzip v2.0.2.zip
 cd telegram-support-bot-v2.0.2
-npm i
-cp config/config-sample.ts config/config.ts     # Adjust settings in config.ts
-npm run prod                                    # For debugging: npm run dev
 ```
 
-or you could also use a **Docker** container:
+### 6. Edit config.yaml 
 
-Either with docker-compose:
+Rename the `config-sample.yaml` file in the `config` folder to `config.yaml`.
+
+Now fill in the TOKEN, USER ID, GROUP ID:
+
+```
+bot_token: "TOKEN"
+staffchat_id: "GROUP_ID"
+owner_id: "USER:ID"
+```
+
+**This should be the basic configuration. You can adjust the other settings depending on your needs.**
+
+
+# Installation
+
+**If you want to deploy this with Docker you can directly go to the Docker section.**
+
+Install NodeJS 14.x using Debian, as root:
+
+```
+curl -fsSL https://deb.nodesource.com/setup_lts.x | bash -
+apt-get install -y nodejs
+```
+
+Install build-essential
+
+```
+apt-get install -y build-essential
+```
+
+Install npm dependencies
+
+```
+npm i
+```
+
+Now run the bot:
+
+```
+npm run prod
+```
+
+# Docker
+
+You can also run the bot with docker:
+
+docker-compose:
 
 ```
 docker-compose up -d
 ```
 
-or build it yourself:
+or without docker-compose:
 
 ```
 docker build -t bostrot/telegram-support-bot:v2.0.2 .
@@ -39,61 +98,4 @@ e.g.
 
 ```
 docker run bostrot/telegram-support-bot:v2.0.2 -v /path/to/config_dir:/bot/config
-```
-
-# Configuration
-
-You can get your ID with /id. The first number will be yours the second the one from the group you are in (if you are in one; including the minus).
-
-You need to set your bot token and chat ids in `config.yaml`:
-
-```js
-// bot settings
-bot_token: 'YOUR_BOT_TOKEN', // support bot token
-staffchat_id: 'SUPERGROUP_CHAT_ID', // telegram staff group chat id eg. -123456789
-owner_id: 'YOUR_TELEGRAM_ID',
-spam_time: 5 * 60 * 1000, // time (in MS) in which user may send 5 messages
-allow_private: false, // Allow / disallow option for staff to chat privately
-auto_close_tickets: true, // Closes messages after reply
-```
-
-If you replace `categories: false` with following snippet, you enable the subgroup system.
-This will allow the user to select a subcategory (e.g. for specified staff). If a chat has the same ID
-as the `staffchat_id` you can e.g. create a help chat for using the bot.
-
-```js
-// subgroups for different subcategories in JS Array -> Object format
-categories:
-[
-  {
-    name: 'Category1', subgroups: [
-      {name: 'Sub1', group_id: '-12345678910'},
-      {name: 'Sub2', group_id: '-12345678910'},
-      {name: 'Sub3', group_id: '-12345678910'},
-    ],
-  },
-  {
-    name: 'Category2', subgroups: [
-      {name: 'Sub4', group_id: '-12345678910'},
-      {name: 'Sub5', group_id: '-12345678910'},
-      {name: 'Sub6', group_id: '-12345678910'},
-    ],
-  },
-  {
-    name: 'Category3', group_id: '-12345678910'
-  },
-  {
-    name: 'Admin Chat', group_id: '-12345678910' 
-  },
-],
-```
-
-To edit autoreply keywords adjust `config/strings.ts` according to your needs:
-
-```js
-const strings = [
-    [ "how do I install this?", "You don't." ],
-    [ "are you sure?", "Yes." ],
-    [ "Some other Case Sensitive Text", "OK." ],
-]
 ```
