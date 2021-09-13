@@ -1,4 +1,4 @@
-## Installation
+# Installation
 
 ```bash
 mv config/config-sample.yaml config.yaml
@@ -41,7 +41,7 @@ e.g.
 docker run bostrot/telegram-support-bot:v2.0.2 -v /path/to/config_dir:/bot/config
 ```
 
-## Configuration
+# Configuration
 
 You can get your ID with /id. The first number will be yours the second the one from the group you are in (if you are in one; including the minus).
 
