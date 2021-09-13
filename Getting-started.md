@@ -1,6 +1,6 @@
 
 
-# Configuration
+## Configuration
 
 ### 1. Create a bot
 
@@ -45,7 +45,7 @@ owner_id: "USER:ID"
 **This should be the basic configuration. You can adjust the other settings depending on your needs.**
 
 
-# Installation
+## Installation
 
 **If you want to deploy this with Docker you can directly go to the Docker section.**
 
@@ -74,7 +74,7 @@ Now run the bot:
 npm run prod
 ```
 
-# Docker
+## Docker
 
 You can also run the bot with docker:
 
