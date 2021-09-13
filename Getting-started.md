@@ -4,7 +4,12 @@
 
 ### 1. Create a bot
 
-On Telegram write @botfather the `/newbot` command to create a bot. Then follow the process and copy the token you get at the end of the process.
+To use the [Telegram Bot API](https://core.telegram.org/bots/api), 
+you first have to [get a bot account](https://core.telegram.org/bots) 
+by [chatting with BotFather](https://core.telegram.org/bots#6-botfather).
+Write @botfather the `/newbot` command to create a bot. 
+Then follow the process and copy the token you get at the end of the process.
+BotFather will give you a *token*, something like `123456789:AbCdfGhIJKlmNoQQRsTUVwxyZ`.
 
 ### 2. Create a group
 
