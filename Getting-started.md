@@ -21,7 +21,7 @@ After the group is created add the bot you created in the last step to it. Once 
 
 ### 4. Get the group ID
 
-To get the group ID you can add @bostrot_bot to your group and type `/id`. It should return two IDs. The first one is your USER ID, the second the GROUP ID. Remember both of them.
+To get the group ID you can add [@bostrot_bot](https://t.me/bostrot_bot) to your group and type `/id`. It should return two IDs. The first one is your USER ID, the second the GROUP ID. Remember both of them.
 
 _NOTE: If you get the group ID BEFORE adding another admin to your staff group keep in mind that you need to get the ID again with /id as it changes when a second admin is added. (Only one time)_
 
@@ -37,7 +37,9 @@ cd telegram-support-bot-v2.0.2
 
 ### 6. Edit config.yaml 
 
-Rename the `config-sample.yaml` file in the `config` folder to `config.yaml`.
+_For v2.x.x:_ Rename the `config-sample.ts` file in the `config` folder to `config.ts`.
+
+_For v3.x.x:_ Rename the `config-sample.yaml` file in the `config` folder to `config.yaml`.
 
 Now fill in the TOKEN, USER ID, GROUP ID:
 
@@ -54,7 +56,7 @@ owner_id: "USER:ID"
 
 **If you want to deploy this with Docker you can directly go to the Docker section.**
 
-Install NodeJS 14.x using Debian, as root:
+Install NodeJS 14.x using Debian, as root (for Ubuntu and others check out [this](https://github.com/nodesource/distributions#debinstall)):
 
 ```
 curl -fsSL https://deb.nodesource.com/setup_lts.x | bash -
