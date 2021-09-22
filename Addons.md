@@ -13,6 +13,8 @@ web_server_port: 8080 # Port for web server
 
 When set to true it will spawn up a server which listens on the given ip. E.g. `localhost:8080`. You can now include a chat box on your website by adding following snippet to your HTML: `<script src="localhost:8080/chat.js"></script>` where `localhost` is your public IP.
 
+You can see a live version of this on my website: https://erictrenkel.com/
+
 # Signal
 
 <img src="https://user-images.githubusercontent.com/7342321/132389148-0821e123-7695-4747-bb08-42cece8f3d88.png" height="300px"></img>
