@@ -30,9 +30,9 @@ _NOTE: If you get the group ID BEFORE adding another admin to your staff group k
 Get the latest stable version of the bot from the [releases page](https://github.com/bostrot/telegram-support-bot/releases), e.g. with:
 
 ```
-wget https://github.com/bostrot/telegram-support-bot/archive/refs/tags/v3.0.0.zip
-unzip v3.0.0.zip
-cd telegram-support-bot-v3.0.0
+wget https://github.com/bostrot/telegram-support-bot/archive/refs/tags/v3.1.0.zip
+unzip v3.1.0.zip
+cd telegram-support-bot-v3.1.0
 ```
 
 ### 6. Edit config.yaml 
@@ -94,8 +94,8 @@ docker-compose up -d
 or without docker-compose:
 
 ```
-docker build -t bostrot/telegram-support-bot:v2.0.2 .
-docker run bostrot/telegram-support-bot:v2.0.2 -v /path/to/config_dir:/bot/config
+docker build -t bostrot/telegram-support-bot:v3.1.0 .
+docker run bostrot/telegram-support-bot:v3.1.0 -v /path/to/config_dir:/bot/config
 ```
 
 Prebuild docker containers are also available for stable versions and the master branch.
@@ -104,5 +104,5 @@ It is recommend to use the latest release instead of master.
 e.g. 
 
 ```
-docker run bostrot/telegram-support-bot:v2.0.2 -v /path/to/config_dir:/bot/config
+docker run bostrot/telegram-support-bot:v3.1.0 -v /path/to/config_dir:/bot/config
 ```
