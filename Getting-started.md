@@ -30,9 +30,9 @@ _NOTE: If you get the group ID BEFORE adding another admin to your staff group k
 Get the latest stable version of the bot from the [releases page](https://github.com/bostrot/telegram-support-bot/releases), e.g. with:
 
 ```
-wget https://github.com/bostrot/telegram-support-bot/archive/refs/tags/v2.0.2.zip
-unzip v2.0.2.zip
-cd telegram-support-bot-v2.0.2
+wget https://github.com/bostrot/telegram-support-bot/archive/refs/tags/v3.0.0.zip
+unzip v3.0.0.zip
+cd telegram-support-bot-v3.0.0
 ```
 
 ### 6. Edit config.yaml 
