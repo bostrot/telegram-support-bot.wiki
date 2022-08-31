@@ -30,16 +30,16 @@ _NOTE: If you get the group ID BEFORE adding another admin to your staff group k
 Get the latest stable version of the bot from the [releases page](https://github.com/bostrot/telegram-support-bot/releases), e.g. with:
 
 ```
-wget https://github.com/bostrot/telegram-support-bot/archive/refs/tags/v3.1.1.zip
-unzip v3.1.1.zip
-cd telegram-support-bot-v3.1.1
+wget https://github.com/bostrot/telegram-support-bot/archive/refs/tags/v4.0.0.zip
+unzip v4.0.0.zip
+cd telegram-support-bot-v4.0.0
 ```
 
 ### 6. Edit config.yaml 
 
-_For v2.x.x:_ Rename the `config-sample.ts` file in the `config` folder to `config.ts`.
+_For v2 or lower:_ Rename the `config-sample.ts` file in the `config` folder to `config.ts`.
 
-_For v3.x.x:_ Rename the `config-sample.yaml` file in the `config` folder to `config.yaml`.
+_For v3 and above:_ Rename the `config-sample.yaml` file in the `config` folder to `config.yaml`.
 
 Now fill in the TOKEN, USER ID, GROUP ID:
 
@@ -94,8 +94,8 @@ docker-compose up -d
 or without docker-compose:
 
 ```
-docker build -t bostrot/telegram-support-bot:v3.1.1 .
-docker run bostrot/telegram-support-bot:v3.1.1 -v /path/to/config_dir:/bot/config
+docker build -t bostrot/telegram-support-bot:v4.0.0 .
+docker run bostrot/telegram-support-bot:v4.0.0 -v /path/to/config_dir:/bot/config
 ```
 
 Prebuild docker containers are also available for stable versions and the master branch.
@@ -104,5 +104,5 @@ It is recommend to use the latest release instead of master.
 e.g. 
 
 ```
-docker run bostrot/telegram-support-bot:v3.1.1 -v /path/to/config_dir:/bot/config
+docker run bostrot/telegram-support-bot:v4.0.0 -v /path/to/config_dir:/bot/config
 ```
