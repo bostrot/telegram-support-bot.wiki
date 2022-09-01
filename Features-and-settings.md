@@ -6,13 +6,15 @@ Currently the support chat offers these commands (staff commands):
 
 # Staff commands
 
+_Most staff commands are used by replying to a certain ticket with the specific command._
+
 ```
 /open - lists all open tickets (messages where noone has replied yet)
 /close - close a ticket manually (in case someone writes 'thank you')
 /reopen - reopens a closed ticket
 /id - returns your telegram id and the group chat id (1234567 -1234567890)
 /ban - ban a person from writing to your chat
-/reopen- ban a person from writing to your chat
+/reopen - reopen a closed ticket
 /clear - Closes all tickets without sending the ticket closed message (useful for migration/upgrading)
 ```
 
