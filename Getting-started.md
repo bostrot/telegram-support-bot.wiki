@@ -32,7 +32,7 @@ Get the latest stable version of the bot from the [releases page](https://github
 ```
 wget https://github.com/bostrot/telegram-support-bot/archive/refs/tags/v4.0.0.zip
 unzip v4.0.0.zip
-cd telegram-support-bot-v4.0.0
+cd telegram-support-bot-4.0.0
 ```
 
 ### 6. Edit config.yaml 
