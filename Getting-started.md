@@ -75,10 +75,10 @@ Install npm dependencies
 npm i
 ```
 
-Now run the bot:
+To run the bot in the background use pm2
 
 ```
-npm run prod
+pm2 start "npm run dev" --name bostrot
 ```
 
 # Docker
