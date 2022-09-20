@@ -104,5 +104,5 @@ It is recommend to use the latest release instead of master.
 e.g. 
 
 ```
-docker run bostrot/telegram-support-bot:v4.0.0 -v /path/to/config_dir:/bot/config
+docker run bostrot/telegram-support-bot:v4.0.1 -v /path/to/config_dir:/bot/config
 ```
