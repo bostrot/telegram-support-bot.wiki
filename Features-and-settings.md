@@ -44,7 +44,7 @@ _Most staff commands are used by replying to a certain ticket with the specific 
 
 ### spam_time 
 
-To protect yourself from spam you can set it to any number higher or equal to 0. This is the time (in milliseconds) a user is allowed to send 4 messages. If the user send a fifth message in that time the user will be notified that the next messages will not be forwarded to the staff chat because of spam protection. e.g. `spam_time: 5 * 60 * 1000` would mean that a user may send 4 messages in 5 minutes but if the user sends a fifth message he will be temporarily "blocked". If you do not want or need this you can set it to 0 or any other low number.
+To protect yourself from spam you can set it to any number higher or equal to 0. This is the time (in milliseconds) a user is allowed to send 4 messages. If the user send a fifth message in that time the user will be notified that the next messages will not be forwarded to the staff chat because of spam protection. e.g. `spam_time: 30000` would mean that a user may send 4 messages in 5 minutes but if the user sends a fifth message he will be temporarily "blocked". If you do not want or need this you can set it to 0 or any other low number.
 
 ### allow_private
 
