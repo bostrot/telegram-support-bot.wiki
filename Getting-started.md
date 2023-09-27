@@ -46,7 +46,7 @@ Now fill in the TOKEN, USER ID, GROUP ID:
 ```
 bot_token: "TOKEN"
 staffchat_id: "GROUP_ID"
-owner_id: "USER:ID"
+owner_id: "USER_ID"
 ```
 
 **This should be the basic configuration. You can adjust the other settings depending on your needs.**
