@@ -72,7 +72,7 @@ apt-get install -y build-essential
 Install npm dependencies
 
 ```
-npm i
+npm i -g pm2
 ```
 
 To run the bot in the background use pm2
