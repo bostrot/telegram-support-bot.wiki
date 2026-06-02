@@ -1,1 +1,4 @@
-Please tell me if something is missing in this guide and should be added by opening up an Issue in the Issues panel.
+Please tell me if something is missing in this guide or should be added — open an issue on [GitHub](https://github.com/bostrot/telegram-support-bot/issues).
+
+---
+[Home](https://github.com/bostrot/telegram-support-bot/wiki/Home) · [Getting Started](https://github.com/bostrot/telegram-support-bot/wiki/Getting-started) · [Configuration](https://github.com/bostrot/telegram-support-bot/wiki/Configuration) · [Commands](https://github.com/bostrot/telegram-support-bot/wiki/Commands) · [Categories](https://github.com/bostrot/telegram-support-bot/wiki/Categories) · [Auto-reply and AI](https://github.com/bostrot/telegram-support-bot/wiki/Autoreply-and-AI) · [Addons](https://github.com/bostrot/telegram-support-bot/wiki/Addons) · [Markdown](https://github.com/bostrot/telegram-support-bot/wiki/Markdown) · [Troubleshooting](https://github.com/bostrot/telegram-support-bot/wiki/Troubleshooting) · [Upgrading](https://github.com/bostrot/telegram-support-bot/wiki/Upgrading-the-bot)
