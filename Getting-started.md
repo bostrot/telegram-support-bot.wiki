@@ -161,6 +161,13 @@ docker run -d \
 
 > **Recommendation:** Use a tagged release (`v5.x.x`) rather than `latest` for production deployments. Images are published on every git tag.
 
+### Option D: FreeBSD
+
+There is no native package; the two working routes are:
+
+- **Docker/Podman in a Linux jail or bhyve VM** (recommended): install Docker in a Linux VM as described in the [FreeBSD wiki](https://wiki.freebsd.org/Docker) and follow *Option A* inside it.
+- **Native Node.js**: `pkg install node24 npm mongodb70` (or point `mongodb_uri` at an external MongoDB), then follow *Option B*. `npm ci` needs `pkg install python3 gmake` for the optional native modules; if `better-sqlite3` fails to build it can be ignored — it is only used for the legacy SQLite migration. Use `service` or a `daemon(8)` rc script instead of PM2 if you prefer FreeBSD-native supervision.
+
 ## Step 7 — Verify
 
 After starting, check that:
