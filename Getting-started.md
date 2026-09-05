@@ -6,8 +6,8 @@ This guide walks you through setting up Telegram Support Bot from scratch.
 ## Prerequisites
 
 - A Telegram account
-- Node.js 14.x+ (for native installation) or Docker (for containerized deployment)
-- MongoDB instance for ticket storage
+- **Docker** with the Compose plugin (recommended), or **Node.js 24+** for a native installation
+- A MongoDB instance (included in the Docker Compose stack)
 
 ---
 
@@ -31,6 +31,8 @@ This is the Telegram group where your staff will receive and respond to tickets.
 4. Add your bot as a member, then promote it to **administrator**
    - Long-press or right-click the bot in group members → Make Admin
 
+> **Forum groups:** if "Topics" are enabled on the group, tickets are posted to the **General** topic. Make sure it is not hidden in your Telegram client.
+
 ## Step 3 — Get IDs
 
 You need two IDs for configuration: **your Telegram user ID** and the **group chat ID**.
@@ -51,9 +53,9 @@ Add [@bostrot_bot](https://t.me/bostrot_bot) to your staff group (or message it 
 Get the latest stable release from the [releases page](https://github.com/bostrot/telegram-support-bot/releases):
 
 ```bash
-wget https://github.com/bostrot/telegram-support-bot/archive/refs/tags/v4.1.1.zip
-unzip v4.1.1.zip
-cd telegram-support-bot-4.1.1
+wget https://github.com/bostrot/telegram-support-bot/archive/refs/tags/v5.0.0.zip
+unzip v5.0.0.zip
+cd telegram-support-bot-5.0.0
 ```
 
 Or clone from source:
@@ -68,8 +70,8 @@ cd telegram-support-bot
 Copy the sample config and fill in your credentials:
 
 ```bash
-cp config-sample.yaml config.yaml
-# Edit config.yaml with your editor
+cp config/config-sample.yaml config/config.yaml
+# Edit config/config.yaml with your editor
 ```
 
 Minimum required configuration:
@@ -80,52 +82,61 @@ staffchat_id: "-1001234567890"                       # Group chat ID (negative)
 owner_id: "123456789"                                # Your Telegram user ID
 ```
 
-The bot will not start without these three values. All other settings have sensible defaults.
+The bot refuses to start while `bot_token` is still the placeholder. All other settings have sensible defaults — every missing `language` string falls back to the built-in English text.
 
 ### MongoDB Configuration
 
-The bot stores ticket data in MongoDB. You need to set the connection URI:
+The bot stores ticket data in MongoDB.
+
+- **Docker Compose:** nothing to do — the `mongodb` service is reachable as `mongodb://mongodb:27017/support` and passed via the `MONGO_URI` environment variable.
+- **Native / external MongoDB:** set the URI in `config.yaml`:
 
 ```yaml
 mongodb_uri: "mongodb://localhost:27017/support"
-```
-
-Adjust the host, port, and database name to match your MongoDB setup. If using authentication:
-
-```yaml
+# with authentication:
 mongodb_uri: "mongodb://username:password@hostname:27017/support"
 ```
 
 ## Step 6 — Install and Run
 
-### Option A: Node.js (native)
-
-Install dependencies and run with PM2 for background execution:
+### Option A: Docker Compose (recommended)
 
 ```bash
-# Install Node.js 14.x+ (if not already installed)
-curl -fsSL https://deb.nodesource.com/setup_lts.x | bash -
-apt-get install -y nodejs build-essential
+docker compose up -d
+docker compose logs -f supportbot
+```
 
-# Install project dependencies
-npm install
+The stack contains:
 
-# Install PM2 globally and start the bot
+| Service | Purpose | Exposed |
+|---------|---------|---------|
+| `supportbot` | The bot (built from the local `Dockerfile`) | `8080` (web chat, if enabled) |
+| `mongodb` | MongoDB 8 — ticket storage | `127.0.0.1:27017` |
+| `signal-cli` | signal-cli REST API for the Signal addon | `127.0.0.1:40153` |
+| `mongo-express` | Optional MongoDB web UI (`admin` / `password`) | `127.0.0.1:8081` |
+
+Remove or comment out `mongo-express` and `signal-cli` if you don't need them. Only the bot's port is published to the network; everything else binds to localhost.
+
+### Option B: Node.js (native)
+
+```bash
+# Node.js 24+ is required
+node -v
+
+npm ci
+npm run build          # compiles TypeScript to build/
+npm run prod           # NODE_ENV=production node ./build/index.js
+```
+
+For background execution use PM2:
+
+```bash
 npm i -g pm2
-pm2 start "npm run dev" --name telegram-support-bot
-
-# Keep PM2 process list across reboots
-pm2 startup
-pm2 save
+pm2 start npm --name telegram-support-bot -- run prod
+pm2 startup && pm2 save
 ```
 
-### Option B: Docker Compose
-
-```bash
-docker-compose up -d
-```
-
-This starts both the bot and a MongoDB container using the provided `docker-compose.yml`.
+During development `npm run dev` starts `ts-node-dev` with auto-reload.
 
 ### Option C: Docker (manual)
 
@@ -135,27 +146,30 @@ Build from source:
 docker build -t telegram-support-bot:latest .
 docker run -d \
   --name supportbot \
-  -v /path/to/config/:/bot/config \
+  -v "$(pwd)/config:/bot/config" \
   telegram-support-bot:latest
 ```
 
-Or use the pre-built image:
+Or use the pre-built multi-arch image (amd64, arm64, arm/v7):
 
 ```bash
 docker run -d \
   --name supportbot \
-  -v /path/to/config/:/bot/config \
-  bostrot/telegram-support-bot:v4.1.1
+  -v "$(pwd)/config:/bot/config" \
+  bostrot/telegram-support-bot:v5.0.0
 ```
 
-> **Recommendation:** Use a tagged stable release (`v4.x.x`) rather than `latest` or `master` for production deployments.
+> **Recommendation:** Use a tagged release (`v5.x.x`) rather than `latest` for production deployments. Images are published on every git tag.
 
 ## Step 7 — Verify
 
 After starting, check that:
 
-1. The bot responds to `/start` when messaged directly on Telegram
-2. A test message sent to the bot appears as a ticket in your staff group
-3. Replying to the ticket from the staff group sends a response back to the user
+1. The log shows `Starting Telegram Addon...` without errors (`docker compose logs supportbot`)
+2. The bot responds to `/start` when messaged directly on Telegram
+3. A test message sent to the bot appears as a ticket in your staff group
+4. Replying to the ticket from the staff group sends a response back to the user
+
+If something is off, set `log_level: 'INFO'` to get a `config/debug.log` and see [Troubleshooting](https://github.com/bostrot/telegram-support-bot/wiki/Troubleshooting).
 
 For more configuration options, see [Configuration Reference](https://github.com/bostrot/telegram-support-bot/wiki/Configuration).
