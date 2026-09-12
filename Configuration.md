@@ -13,7 +13,7 @@ All settings are defined in `config/config.yaml`. Copy `config/config-sample.yam
 | `owner_id` | string | *(required)* | Your Telegram user ID — the bot owner who has admin privileges |
 | `staffchat_type` | enum | `'telegram'` | Staff communication platform: `'telegram'` or `'signal'` (Slack/Discord addons cannot be the staff chat yet) |
 | `staffchat_parse_mode` | enum | `'MarkdownV2'` | Formatting mode for messages sent to staff chat: `'MarkdownV2'`, `'Markdown'`, `'HTML'`, or `'plaintext'` |
-| `mongodb_uri` | string | `mongodb://mongodb:27017/support` | MongoDB connection URI for ticket storage. The Docker Compose stack passes it via the `MONGO_URI` environment variable; set it in the config for external databases. |
+| `mongodb_uri` | string | `mongodb://mongodb:27017/support` | MongoDB connection URI for ticket storage. Precedence: `mongodb_uri` in `config.yaml` → `MONGO_URI` environment variable (set by the Docker Compose stack) → built-in default. |
 
 ---
 
@@ -37,6 +37,36 @@ All settings are defined in `config/config.yaml`. Copy `config/config-sample.yam
 | `auto_close_tickets` | boolean | `true` | Automatically closes a ticket after the first staff reply. A closed ticket cannot receive further replies unless reopened with `/reopen`. |
 | `anonymous_tickets` | boolean | `true` | Hides the user's Telegram ID from tickets in the staff chat for privacy. |
 | `anonymous_replies` | boolean | `true` | Hides the staff member's name from responses sent back to users — replies appear as coming from the bot directly. |
+
+---
+
+## Staff Chat & Ticket Options
+
+Optional behaviour switches. Every one of them defaults to the behaviour the bot had before the option existed, so existing configs keep working unchanged.
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| `staffchat_thread_id` | integer / `null` | `null` | Confines the bot to one **forum topic** of the staff supergroup. Every message the bot sends to the staff chat carries this `message_thread_id`, and staff messages written outside that topic (including the *General* topic) are ignored. Get the id from a topic link (`t.me/c/<chat>/<topic_id>`). `null` uses the whole group. |
+| `ticket_per_message` | boolean | `false` | Opens an **additional** ticket (new id) for every incoming user message instead of one ticket per user. Earlier tickets are kept, so staff can still reply to them. Note that `/close` and `/ban` act on all tickets of that user. |
+| `show_replied_mark` | boolean | `false` | Appends `language.replied` to tickets in `/open` that already received a staff reply. |
+| `forward_edited_messages` | boolean | `true` | When a user edits a message, the new text is re-posted to the staff chat (and the category group) marked with `language.editedMessage` and stored in the conversation history. With `false`, edits are forwarded like a fresh message (the behaviour of older versions). |
+| `forward_stickers` | boolean | `false` | Forwards stickers user → staff (followed by the ticket header, since stickers cannot carry a caption) and staff → user. Off: stickers are ignored. |
+| `forward_replies_to_parent` | boolean | `false` | Mirrors staff replies written in a **subcategory group** into the parent category's group, so supervisors can follow subcategory traffic. Requires the parent category to have its own `group_id`. See [Categories](https://github.com/bostrot/telegram-support-bot/wiki/Categories). |
+| `allow_user_close` | boolean | `false` | Lets users close their own open ticket with `/close`. Staff are notified (`language.closedByUser`) and the CSAT survey is sent if `enable_csat` is on. |
+| `allow_broadcast` | boolean | `false` | Enables the staff command `/broadcast <text>`, which sends the text to every known, non-banned user (web chat visitors excluded). The text is sent as plain text. |
+| `start_keyboard` | string[] | `[]` | Reply-keyboard buttons shown with the `/start` message on Telegram. Each button sends its label as a message, so labels can be user commands (`/hours`) or plain text matched by `autoreply` rules (`FAQ`). Only shown when no `categories` are configured (the category keyboard takes precedence). |
+| `user_commands` | list | `[]` | Custom user commands answered with static text and listed in `/help`. Each entry has `command` (without slash), `text` and an optional `description`. Staff in the staff group are not affected; in a private chat everybody gets the answer. |
+
+```yaml
+staffchat_thread_id: 42
+start_keyboard:
+  - "FAQ"
+  - "/hours"
+user_commands:
+  - command: "hours"
+    text: "We are available Mon-Fri 9-17 CET."
+    description: "Opening hours"
+```
 
 ---
 
@@ -129,6 +159,11 @@ All user-facing messages are customizable under the `language:` section. See [Co
 | `offlineMessage` | Business hours offline | Message shown when bot is outside business hours |
 | `businessHoursClosed` | Hours notification | Detailed message about support being unavailable |
 | `escalationNotify` | Escalation alert | Text prefix for auto-escalation notifications to supervisors |
+| `replied` | `/open` list | Mark appended to tickets that already got a staff reply (`show_replied_mark`) |
+| `ticketDetails` | `/ticket` header | Title of the ticket details card |
+| `editedMessage` | Edited message | Label used when a user's edited message is re-posted to staff (`forward_edited_messages`) |
+| `broadcastSent` | `/broadcast` result | Prefix of the "sent to n/m users" summary |
+| `closedByUser` | User close | Staff chat notification when a user closes their own ticket (`allow_user_close`) |
 
 > All language strings support [MarkdownV2 formatting](https://github.com/bostrot/telegram-support-bot/wiki/Markdown).
 

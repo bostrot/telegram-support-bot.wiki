@@ -28,6 +28,8 @@ Staff replies to ticket → Bot forwards reply back to user (with salutation)
 | **Anonymous mode** | Hide user IDs from staff for privacy |
 | **Team collaboration** | Assign tickets, priorities, tags, mute, internal notes, staff roles |
 | **Canned responses** | Reply with `/key` to send a pre-written template |
+| **Ticket details & broadcast** | `/ticket <id>` shows a ticket's full state and last messages; `/broadcast` reaches every user |
+| **Optional behaviours** | Forum-topic confinement, ticket per message, edited-message and sticker forwarding, user self-close, custom user commands and `/start` buttons — all off or unchanged by default |
 | **Automation** | Escalation rules, auto-close of stale tickets, business hours |
 | **Analytics** | `/stats`, daily summary, CSAT survey on ticket close |
 | **Webhooks** | Signed HTTP callbacks for ticket events |

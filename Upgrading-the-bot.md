@@ -11,6 +11,7 @@
 | v4.0.0 | grammY instead of telegraf, Markdown strings, `autoreply` rules, Signal addon, web chat widget, categories with subgroups |
 | v4.2.x | `mongodb_uri` in `config.yaml`, LLM auto-reply |
 | **v5.0.0** | Node 24, compiled Docker image, team collaboration (assign/priority/tags/notes/roles), canned responses, escalation & auto-close, business hours, analytics (`/stats`, daily summary, CSAT), webhooks, AI triage/memory/translation, experimental Slack & Discord addons, `log_level` file logger |
+| v5.1 | `/ticket`, `/broadcast`, user `/close`, custom `user_commands`, `start_keyboard`, forum-topic confinement (`staffchat_thread_id`), `ticket_per_message`, edited-message and sticker forwarding, replies mirrored to the parent category, `MONGO_URI` honoured as default |
 
 ---
 
@@ -51,6 +52,17 @@ New language strings (`csat*`, `triage*`, `sentimentAlert`, `ticketAssignedTo`, 
 ### Database
 
 Existing MongoDB data is used as-is; new fields (priority, tags, assignment, notes, analytics events) are added on demand. On first start the bot scans the staff chat history to recover the highest ticket id.
+
+---
+
+## Upgrading to v5.1
+
+Nothing is required. All new options are documented under [Configuration → Staff Chat & Ticket Options](https://github.com/bostrot/telegram-support-bot/wiki/Configuration#staff-chat--ticket-options) and default to the previous behaviour. Two things to know:
+
+- Edited user messages are now re-posted to the staff chat marked as edited (`forward_edited_messages: true`). Previously they were forwarded like new messages; set the option to `false` to keep that.
+- `MONGO_URI` from the environment is now used when `mongodb_uri` is not set in `config.yaml` (the Compose stack sets it). An explicit `mongodb_uri` still wins.
+
+New commands: `/ticket <id>` and `/broadcast` (needs `allow_broadcast`) for staff, `/close` for users (needs `allow_user_close`). New language strings: `replied`, `ticketDetails`, `editedMessage`, `broadcastSent`, `closedByUser`.
 
 ---
 

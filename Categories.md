@@ -78,6 +78,22 @@ categories:
 
 Users see both flat buttons ("Billing") and expandable categories ("Technical → Hardware/Software") in the same keyboard.
 
+### Mirroring subcategory replies to the parent group
+
+Give a parent category its own `group_id` and set `forward_replies_to_parent: true` to have every staff reply written in one of its subcategory groups mirrored into the parent group. Supervisors can then follow all subcategory traffic from one place.
+
+```yaml
+forward_replies_to_parent: true
+categories:
+  - name: "Technical"
+    group_id: "-1000000000001"   # receives a copy of replies from Hardware and Software
+    subgroups:
+      - name: "Hardware"
+        group_id: "-1009876543210"
+      - name: "Software"
+        group_id: "-1001112223334"
+```
+
 ---
 
 ## Custom Message Categories (No Group Routing)

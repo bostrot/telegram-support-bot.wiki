@@ -16,6 +16,7 @@ Staff commands are used by replying to a specific ticket message in the staff gr
 | `/close` | Reply to a ticket | Manually closes the referenced ticket. Also unbans the user if they were banned. Use when `auto_close_tickets` is disabled and you want to close without replying. |
 | `/reopen` | Reply to a closed ticket | Reopens a previously closed ticket so it can receive further replies |
 | `/clear` | Send alone in staff chat | Closes all open tickets silently — no "ticket closed" notification sent to users. Useful during migration or upgrading. |
+| `/ticket <id>` | Send with an id, or reply to a ticket | Shows a ticket's details: status, user, category, priority, tags, assignee, first response / closed timestamps, AI triage summary, number of internal notes and the last 5 messages of the conversation. Accepts `1234`, `T1234` or `#T001234`. |
 
 ### User Moderation
 
@@ -57,6 +58,7 @@ Staff commands are used by replying to a specific ticket message in the staff gr
 | `/staff` | Send alone in staff chat | Lists all configured staff members with their roles (`admin`, `supervisor`, `agent`) and names from the `staff_roles` config section. |
 | `/stats` | Send alone in staff chat | Shows support analytics: ticket counts, average response and resolution time, per-agent stats and CSAT score. Requires `enable_csat: true` for rating data. |
 | `/links` | Send alone in staff chat | Shows direct support links for each configured category (`language.links`). |
+| `/broadcast <text>` | Send alone in staff chat | Sends the text to every known, non-banned user (web chat visitors excluded) and reports how many were reached. Requires `allow_broadcast: true`; the text is sent as plain text. |
 
 ### Notification Control
 
@@ -108,6 +110,15 @@ Users send these commands directly to the bot on Telegram. All response text is 
 | `/help` | Displays available commands and brief usage explanation for end users. When used by staff in the group chat, shows extended help including all staff commands. | `language.helpCommandText` (user) / `language.helpCommandStaffText` (staff) |
 | `/faq` | Shows frequently asked questions or a custom message defined in configuration. Often used to provide a link to documentation or an external FAQ page. | `language.faqCommandText` |
 | `/id` | Returns the user's Telegram (or Signal) id and, in a group, the group chat id. | — |
+| `/close` | Closes the user's own open ticket. Staff are notified and the CSAT survey is sent. Requires `allow_user_close: true`; otherwise the command is ignored for users. | `language.closedByUser` |
+| `/<custom>` | Any command defined in `user_commands` answers with its static text and is listed in `/help`. | `user_commands[].text` |
+
+Buttons defined in `start_keyboard` are shown below the `/start` message and simply send their label, so they can trigger a custom user command (`/hours`) or an `autoreply` rule.
+
+### Edited messages and stickers
+
+- With `forward_edited_messages: true` (default) an edited user message is re-posted to the staff chat marked with `language.editedMessage`, so the ticket history stays complete.
+- With `forward_stickers: true` stickers are forwarded in both directions; the ticket header follows the sticker as a separate message.
 
 ---
 
@@ -126,3 +137,4 @@ All command responses and system messages are fully customizable. See [Configura
 - Internal note labels (`internalNote`, `noteAddedBy`)
 - Business hours messages (`offlineMessage`, `businessHoursClosed`)
 - Escalation alerts (`escalationNotify`)
+- Replied mark, ticket details, edited messages, broadcast and user close (`replied`, `ticketDetails`, `editedMessage`, `broadcastSent`, `closedByUser`)
