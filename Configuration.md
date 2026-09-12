@@ -44,6 +44,8 @@ All settings are defined in `config/config.yaml`. Copy `config/config-sample.yam
 
 Optional behaviour switches. Every one of them defaults to the behaviour the bot had before the option existed, so existing configs keep working unchanged.
 
+Commands, canned responses and `user_commands` work on every enabled platform. Four options depend on Telegram-only features and are ignored by the Signal, Slack, Discord and web chat addons: `staffchat_thread_id` (forum topics), `start_keyboard` (reply keyboards), `forward_stickers` and `forward_edited_messages` (edit events).
+
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | `staffchat_thread_id` | integer / `null` | `null` | Confines the bot to one **forum topic** of the staff supergroup. Every message the bot sends to the staff chat carries this `message_thread_id`, and staff messages written outside that topic (including the *General* topic) are ignored. Get the id from a topic link (`t.me/c/<chat>/<topic_id>`). `null` uses the whole group. |
