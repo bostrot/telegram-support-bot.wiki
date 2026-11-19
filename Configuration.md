@@ -13,7 +13,7 @@ All settings are defined in `config/config.yaml`. Copy `config/config-sample.yam
 | `owner_id` | string | *(required)* | Your Telegram user ID — the bot owner who has admin privileges |
 | `staffchat_type` | enum | `'telegram'` | Staff communication platform: `'telegram'` or `'signal'` (Slack/Discord addons cannot be the staff chat yet) |
 | `staffchat_parse_mode` | enum | `'MarkdownV2'` | Formatting mode for messages sent to staff chat: `'MarkdownV2'`, `'Markdown'`, `'HTML'`, or `'plaintext'` |
-| `mongodb_uri` | string | `mongodb://mongodb:27017/support` | MongoDB connection URI for ticket storage. Precedence: `mongodb_uri` in `config.yaml` → `MONGO_URI` environment variable (set by the Docker Compose stack) → built-in default. |
+| `mongodb_uri` | string | `mongodb://mongodb:27017/support` | MongoDB connection URI for ticket storage. Precedence (since v6.0.0): `MONGO_URI` environment variable (set by the Docker Compose stack) → `mongodb_uri` in `config.yaml` → built-in default. With Docker Compose, change `MONGO_URI` in `docker-compose.yml` to use an external database. Requires MongoDB 4.4+. |
 
 ---
 

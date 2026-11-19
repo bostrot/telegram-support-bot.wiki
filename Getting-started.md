@@ -6,8 +6,8 @@ This guide walks you through setting up Telegram Support Bot from scratch.
 ## Prerequisites
 
 - A Telegram account
-- **Docker** with the Compose plugin (recommended), or **Node.js 24+** for a native installation
-- A MongoDB instance (included in the Docker Compose stack)
+- **Docker** with the Compose plugin (recommended), or **Node.js 26+** for a native installation
+- A MongoDB **4.4+** instance (MongoDB 8 is included in the Docker Compose stack)
 
 ---
 
@@ -53,9 +53,9 @@ Add [@bostrot_bot](https://t.me/bostrot_bot) to your staff group (or message it 
 Get the latest stable release from the [releases page](https://github.com/bostrot/telegram-support-bot/releases):
 
 ```bash
-wget https://github.com/bostrot/telegram-support-bot/archive/refs/tags/v5.0.0.zip
-unzip v5.0.0.zip
-cd telegram-support-bot-5.0.0
+wget https://github.com/bostrot/telegram-support-bot/archive/refs/tags/v6.0.1.zip
+unzip v6.0.1.zip
+cd telegram-support-bot-6.0.1
 ```
 
 Or clone from source:
@@ -89,7 +89,7 @@ The bot refuses to start while `bot_token` is still the placeholder. All other s
 The bot stores ticket data in MongoDB.
 
 - **Docker Compose:** nothing to do — the `mongodb` service is reachable as `mongodb://mongodb:27017/support` and passed via the `MONGO_URI` environment variable.
-- **Native / external MongoDB:** set the URI in `config.yaml`:
+- **Native / external MongoDB:** set the URI in `config.yaml`. With Docker Compose, set it as `MONGO_URI` in `docker-compose.yml` instead — `MONGO_URI` overrides `mongodb_uri`:
 
 ```yaml
 mongodb_uri: "mongodb://localhost:27017/support"
@@ -120,7 +120,7 @@ Remove or comment out `mongo-express` and `signal-cli` if you don't need them. O
 ### Option B: Node.js (native)
 
 ```bash
-# Node.js 24+ is required
+# Node.js 26+ is required
 node -v
 
 npm ci
@@ -136,7 +136,7 @@ pm2 start npm --name telegram-support-bot -- run prod
 pm2 startup && pm2 save
 ```
 
-During development `npm run dev` starts `ts-node-dev` with auto-reload.
+During development `npm run dev` starts `tsx watch` with auto-reload.
 
 ### Option C: Docker (manual)
 
@@ -150,23 +150,23 @@ docker run -d \
   telegram-support-bot:latest
 ```
 
-Or use the pre-built multi-arch image (amd64, arm64, arm/v7):
+Or use the pre-built multi-arch image (amd64, arm64; 32-bit arm/v7 only up to v5.0.0):
 
 ```bash
 docker run -d \
   --name supportbot \
   -v "$(pwd)/config:/bot/config" \
-  bostrot/telegram-support-bot:v5.0.0
+  bostrot/telegram-support-bot:v6.0.1
 ```
 
-> **Recommendation:** Use a tagged release (`v5.x.x`) rather than `latest` for production deployments. Images are published on every git tag.
+> **Recommendation:** Use a tagged release (`v6.x.x`) rather than `latest` for production deployments. Images are published on every git tag.
 
 ### Option D: FreeBSD
 
 There is no native package; the two working routes are:
 
 - **Docker/Podman in a Linux jail or bhyve VM** (recommended): install Docker in a Linux VM as described in the [FreeBSD wiki](https://wiki.freebsd.org/Docker) and follow *Option A* inside it.
-- **Native Node.js**: `pkg install node24 npm mongodb70` (or point `mongodb_uri` at an external MongoDB), then follow *Option B*. `npm ci` needs `pkg install python3 gmake` for the optional native modules; if `better-sqlite3` fails to build it can be ignored — it is only used for the legacy SQLite migration. Use `service` or a `daemon(8)` rc script instead of PM2 if you prefer FreeBSD-native supervision.
+- **Native Node.js**: `pkg install node26 npm mongodb70` (Node 26+ is required) (or point `mongodb_uri` at an external MongoDB), then follow *Option B*. `npm ci` needs `pkg install python3 gmake` for the optional native modules; if `better-sqlite3` fails to build it can be ignored — it is only used for the legacy SQLite migration. Use `service` or a `daemon(8)` rc script instead of PM2 if you prefer FreeBSD-native supervision.
 
 ## Step 7 — Verify
 

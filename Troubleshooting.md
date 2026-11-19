@@ -10,7 +10,9 @@ Set `log_level: 'INFO'` in `config.yaml` to get a timestamped `config/debug.log`
 |---------|-------|-----|
 | `Please change your bot token in config/config.yaml` | `bot_token` still `YOUR_BOT_TOKEN` | Put the token from @BotFather into `config/config.yaml` |
 | Container exits immediately | Invalid `config.yaml` syntax | Validate YAML: `python3 -c "import yaml; yaml.safe_load(open('config/config.yaml'))"` |
-| `MongoNetworkError: connect ECONNREFUSED 127.0.0.1:27017` | Wrong `mongodb_uri` / MongoDB not reachable | In Docker use `mongodb://mongodb:27017/support`; verify the MongoDB container is running |
+| `MongoNetworkError: connect ECONNREFUSED 127.0.0.1:27017` | Wrong `mongodb_uri` / `MONGO_URI`, or MongoDB not reachable | In Docker use `mongodb://mongodb:27017/support`; verify the MongoDB container is running. Since v6.0.0 `MONGO_URI` overrides `mongodb_uri` |
+| Bot uses the bundled MongoDB instead of your external one (v6+) | `MONGO_URI` from `docker-compose.yml` overrides `mongodb_uri` | Put your connection string in `MONGO_URI` in `docker-compose.yml`, or remove that line |
+| `MongoServerSelectionError` … `wire version` / server too old (v6+) | MongoDB server older than 4.4 | Upgrade MongoDB to 4.4 or newer (the Compose stack uses 8.0) |
 | `tsc: The TypeScript Compiler …` help text, then exit | Old image running `npm run prod` before v5 (re-compiled at runtime) | Upgrade to v5.0.0 — `prod` now runs the compiled `build/index.js` |
 | `Cannot read properties of undefined (reading 'back')` | Bot < v5.0.0 with a config that has no `language:` block | Upgrade — defaults are now always merged. On older versions add a `language:` block from the sample. |
 | `getaddrinfo EAI_AGAIN api.telegram.org` | DNS broken on the host / in Docker | Check `/etc/resolv.conf` of the host; restart the container after fixing DNS |

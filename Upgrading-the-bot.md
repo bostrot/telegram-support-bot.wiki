@@ -11,7 +11,8 @@
 | v4.0.0 | grammY instead of telegraf, Markdown strings, `autoreply` rules, Signal addon, web chat widget, categories with subgroups |
 | v4.2.x | `mongodb_uri` in `config.yaml`, LLM auto-reply |
 | **v5.0.0** | Node 24, compiled Docker image, team collaboration (assign/priority/tags/notes/roles), canned responses, escalation & auto-close, business hours, analytics (`/stats`, daily summary, CSAT), webhooks, AI triage/memory/translation, experimental Slack & Discord addons, `log_level` file logger |
-| v5.1 | `/ticket`, `/broadcast`, user `/close`, custom `user_commands`, `start_keyboard`, forum-topic confinement (`staffchat_thread_id`), `ticket_per_message`, edited-message and sticker forwarding, replies mirrored to the parent category, `MONGO_URI` honoured as default |
+| **v6.0.0** | **Breaking:** Node 26, MongoDB 4.4+, `MONGO_URI` overrides `mongodb_uri`, no arm/v7 image. `/ticket`, `/broadcast`, user `/close`, custom `user_commands`, `start_keyboard`, forum-topic confinement (`staffchat_thread_id`), `ticket_per_message`, edited-message and sticker forwarding, replies mirrored to the parent category, ticket reference codes (`/ref`), commands on every addon, security fixes, Mongoose 9 / TypeScript 7 / ESLint 10 |
+| v6.0.1 | Security fixes (request forgery / resource exhaustion hardening in the Discord and Signal addons), CI test workflow |
 
 ---
 
@@ -55,14 +56,70 @@ Existing MongoDB data is used as-is; new fields (priority, tags, assignment, not
 
 ---
 
-## Upgrading to v5.1
+## Upgrading to v6.0.0
 
-Nothing is required. All new options are documented under [Configuration → Staff Chat & Ticket Options](https://github.com/bostrot/telegram-support-bot/wiki/Configuration#staff-chat--ticket-options) and default to the previous behaviour. Two things to know:
+v6.0.0 has **four breaking changes**. Read them before you update.
 
-- Edited user messages are now re-posted to the staff chat marked as edited (`forward_edited_messages: true`). Previously they were forwarded like new messages; set the option to `false` to keep that.
-- `MONGO_URI` from the environment is now used when `mongodb_uri` is not set in `config.yaml` (the Compose stack sets it). An explicit `mongodb_uri` still wins.
+### Breaking changes
 
-New commands: `/ticket <id>` and `/broadcast` (needs `allow_broadcast`) for staff, `/close` for users (needs `allow_user_close`). New language strings: `replied`, `ticketDetails`, `editedMessage`, `broadcastSent`, `closedByUser`.
+1. **Node.js 26 or newer** is required for native/npm installs (`engines: >=26.0.0`). Docker users are unaffected: the image ships Node 26.
+2. **MongoDB server 4.4 or newer** is required. Mongoose 9 uses MongoDB driver 7, which dropped 4.0/4.2. The Compose stack already runs MongoDB 8.0. Your data needs no migration.
+3. **`MONGO_URI` now overrides `mongodb_uri` from `config.yaml`.** The Compose file sets `MONGO_URI=mongodb://mongodb:27017/support` for the bot, so if you use an **external database** configured through `mongodb_uri`, the bot silently connects to the bundled MongoDB instead. Fix: in `docker-compose.yml`, under `supportbot` → `environment`, put your connection string in `MONGO_URI`:
+   ```yaml
+   services:
+     supportbot:
+       environment:
+         - MONGO_URI=mongodb://user:password@your-db-host:27017/support
+   ```
+   Alternatively, delete the `MONGO_URI` line so `mongodb_uri` from `config.yaml` is used. Native installs that don't set `MONGO_URI` are unaffected.
+4. **No 32-bit ARM (`linux/arm/v7`) image any more.** Node 26 has no 32-bit ARM builds, so images are published for `linux/amd64` and `linux/arm64` only. On a 32-bit OS (e.g. older Raspberry Pi OS), pin `bostrot/telegram-support-bot:v5.0.0` or move to a 64-bit OS (arm64).
+
+### Behaviour change
+
+- Edited user messages are re-posted to the staff chat **marked as edited** (`forward_edited_messages: true`). Before, they were forwarded like new messages. Set the option to `false` to get that back.
+
+### Steps
+
+**Docker**
+```bash
+git pull                                  # new docker-compose.yml / Dockerfile
+# external DB? set MONGO_URI in docker-compose.yml first (breaking change 3)
+docker compose build --pull supportbot    # or pin bostrot/telegram-support-bot:v6.0.1
+docker compose up -d
+```
+
+**Native**
+```bash
+node -v                                   # must be v26 or newer
+git pull
+npm ci
+npm run build
+npm run prod
+```
+
+### Configuration
+
+Nothing else is required. All new options are documented under [Configuration → Staff Chat & Ticket Options](https://github.com/bostrot/telegram-support-bot/wiki/Configuration#staff-chat--ticket-options), are optional, and keep the previous behaviour:
+
+```yaml
+staffchat_thread_id: null
+ticket_per_message: false
+show_replied_mark: false
+forward_edited_messages: true
+forward_stickers: false
+forward_replies_to_parent: false
+allow_user_close: false
+allow_broadcast: false
+ticket_ref_codes: false
+start_keyboard: []
+user_commands: []
+```
+
+New commands: `/ticket <id>`, `/broadcast` (needs `allow_broadcast`) and `/ref <code>` (needs `ticket_ref_codes`) for staff, `/close` for users (needs `allow_user_close`). Commands and their arguments now work on Signal, Slack and Discord too. New language strings with English defaults: `replied`, `ticketDetails`, `editedMessage`, `broadcastSent`, `closedByUser`, `ticketRef`.
+
+### Upgrading to v6.0.1
+
+A patch release with security fixes. No configuration changes; pull the new image or `git pull && npm ci && npm run build`.
 
 ---
 
@@ -110,7 +167,7 @@ docker compose pull
 docker compose up -d
 ```
 
-Images are published to Docker Hub for every git tag (`bostrot/telegram-support-bot:vX.Y.Z` and `:latest`) for amd64, arm64 and arm/v7.
+Images are published to Docker Hub for every git tag (`bostrot/telegram-support-bot:vX.Y.Z` and `:latest`) for amd64 and arm64 (arm/v7 up to v5.0.0).
 
 ### Botspace-host Platform
 
